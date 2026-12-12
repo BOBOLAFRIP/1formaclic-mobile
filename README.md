@@ -8,7 +8,7 @@ Projet indépendant du site informatique [1Formaclic](https://bobolafrip.github.
 
 ## Le projet
 
-Un site de 5 pages (Accueil, Guide d'achat, Catalogue, Services, Contact), blanc et beige, épuré, pensé pour le téléphone comme pour l'ordinateur.
+Un site de 5 pages (Accueil, Guide d'achat, Catalogue, Services, Contact) et une fiche détaillée par smartphone, blanc et beige, épuré, pensé pour le téléphone comme pour l'ordinateur.
 
 ## Guide d'achat
 
@@ -34,6 +34,15 @@ Le visiteur indique son budget, l'état accepté (neuf, reconditionné ou les de
 - **Comparaison de 3 modèles au plus**, côte à côte, dans une fenêtre (`<dialog>`) : la meilleure valeur de chaque ligne est mise en évidence. La comparaison est aussi enregistrée dans l'adresse (`#cmp=…`).
 - **Pas de photo de produit** : chaque téléphone est représenté par un schéma dessiné par le script (taille selon la diagonale, nombre d'objectifs selon la fiche).
 - **Prix relevés à la main** chez les revendeurs, en euros TTC, téléphone seul. Le prix reconditionné est un prix plancher, toutes capacités et tous états confondus : il varie selon l'état choisi. Le site étant statique, ils ne se mettent pas à jour seuls : la date du relevé est affichée sur chaque page. Aucun lien n'est sponsorisé.
+
+## Fiche d'un smartphone
+
+Un clic sur un modèle (catalogue, guide ou comparateur) ouvre sa fiche, `fiche.html?id=identifiant`, écrite par `js/fiche.js` à partir du catalogue :
+
+- **À qui s'adresse-t-il, et pourquoi** : chaque profil (« pour ceux qui photographient beaucoup », « pour les petits budgets »…) n'apparaît que si une caractéristique relevée le justifie, et cette caractéristique est citée sous « Pourquoi ». Une liste « Il convient moins si… » donne les limites.
+- **Notes expliquées** : chaque jauge est accompagnée des données qui la fondent.
+- **Toutes les caractéristiques**, par rubrique (système, écran, batterie et charge, puissance, photo, résistance, connexions). Une valeur inconnue n'est pas affichée.
+- **Dans le même budget** : les trois modèles au prix le plus proche.
 
 ## Mettre à jour le catalogue
 
@@ -68,12 +77,14 @@ Les calculs passent par `requestAnimationFrame`. Tout est désactivé si le visi
 index.html          Accueil
 guide.html          Guide d'achat (trois questions, trois recommandations)
 catalogue.html      Catalogue filtrable et comparateur
+fiche.html          Fiche détaillée d'un smartphone (fiche.html?id=…)
 services.html       Conseil avant achat, mise en route et transfert
 contact.html        Coordonnées et formulaire
 js/catalogue.js     Données : les modèles et la date du relevé
 js/site.js          Fonctions communes : jauges, points forts, schémas, menu
 js/guide.js         Classement du guide d'achat
 js/comparateur.js   Filtres du catalogue et comparaison
+js/fiche.js         Fiche d'un smartphone : pour qui, pourquoi, caractéristiques
 js/animations.js    Animations au défilement
 css/style.css       Styles (variables CSS, mises en page, animations)
 assets/             Logo

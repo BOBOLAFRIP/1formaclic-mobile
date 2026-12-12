@@ -46,6 +46,8 @@
   // Téléobjectif présent : grossissement connu (zoomOptique) ou seulement signalé (tele: true)
   function aTele(m) { return m.zoomOptique > 0 || m.tele === true; }
 
+  // Adresse de la fiche détaillée d'un modèle
+  function lienFiche(m) { return 'fiche.html?id=' + encodeURIComponent(m.id); }
   // « jusqu'en 2031 », ou « au moins jusqu'en 2031 » quand l'année est un minimum garanti (majMin)
   function majTexte(m) { return (m.majMin ? 'au moins ' : '') + 'jusqu’en ' + m.majJusqua; }
 
@@ -327,7 +329,7 @@
 
   window.Mobile = {
     catalogue: CAT, modeles: M, parId: parId,
-    nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele, majTexte: majTexte,
+    nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele, majTexte: majTexte, lienFiche: lienFiche,
     esc: esc, euro: euro, nombre: nombre, dateFr: dateFr,
     notes: notes, jauges: jauges, listeAtouts: listeAtouts, dessin: dessin,
     offres: offres, offre: offre, prixOffre: prixOffre, lienOffre: lienOffre,

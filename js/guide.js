@@ -109,14 +109,14 @@
     // L'autre offre du même modèle, à titre d'information (ex. le prix neuf d'un modèle retenu en reconditionné)
     var autre = K.offres(m).filter(function (x) { return x.type !== o.type; })[0];
     return '<article class="pick' + (rang === 0 ? ' first' : '') + '">' +
-      '<div>' + K.dessin(m) + '</div>' +
+      '<a class="pick-art" href="' + K.lienFiche(m) + '" tabindex="-1" aria-hidden="true">' + K.dessin(m) + '</a>' +
       '<div>' +
         '<span class="pick-rank">' + RANGS[rang] + ' · ' + K.ETATS[o.type] + '</span>' +
-        '<div class="pick-top"><h3>' + K.esc(K.nomComplet(m)) + '</h3>' + K.prixOffre(o) + '</div>' +
+        '<div class="pick-top"><h3><a href="' + K.lienFiche(m) + '">' + K.esc(K.nomComplet(m)) + '</a></h3>' + K.prixOffre(o) + '</div>' +
         '<p class="sub">' + K.esc(K.sousTitre(m)) + '</p>' +
         K.listeAtouts(m, e.p) +
         K.jauges(m, e.p) +
-        '<p class="pick-links">' + K.lienOffre(o) +
+        '<p class="pick-links">' + K.lienOffre(o) + '<a class="arrow" href="' + K.lienFiche(m) + '">Voir la fiche<span class="sr-only"> ' + K.esc(K.nomComplet(m)) + '</span></a>' +
           (autre ? '<span class="also">Aussi ' + K.esc(K.offreTexte(autre)) + ' chez ' + K.esc(autre.revendeur || 'le revendeur') + '</span>' : '') +
         '</p>' +
       '</div>' +
