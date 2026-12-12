@@ -191,7 +191,7 @@
   }
 
   /* ---------- Dessin schématique d'un téléphone (vu de dos) ----------
-     Pas de photo de produit : la taille suit la diagonale de l'écran,
+     Utilisé quand il n'y a pas de photo officielle : la taille suit la diagonale de l'écran,
      le nombre d'objectifs suit la fiche (principal, ultra grand-angle, téléobjectif). */
 
   function dessin(m) {
@@ -221,6 +221,16 @@
     }
     return s + '</svg>';
   }
+
+  /* Visuel d'un modèle : la photo officielle de l'espace presse du fabricant quand elle a été retenue
+     (champ photo, chemin dans assets/photos/), sinon le dessin schématique. */
+  function visuel(m) {
+    if (!m.photo) return dessin(m);
+    return '<img class="phone-photo" src="' + esc(m.photo) + '" alt="' + esc(nomComplet(m)) + ', photo officielle ' + esc(m.marque) +
+      '" loading="lazy" decoding="async">';
+  }
+  // Mention exigée par les espaces presse : « Photo : Apple »
+  function creditPhoto(m) { return m.photo ? (m.photoCredit || 'Photo : ' + m.marque) : ''; }
 
   /* ---------- Phrases toutes faites ---------- */
 
@@ -331,7 +341,7 @@
     catalogue: CAT, modeles: M, parId: parId,
     nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele, majTexte: majTexte, lienFiche: lienFiche,
     esc: esc, euro: euro, nombre: nombre, dateFr: dateFr,
-    notes: notes, jauges: jauges, listeAtouts: listeAtouts, dessin: dessin,
+    notes: notes, jauges: jauges, listeAtouts: listeAtouts, dessin: dessin, visuel: visuel, creditPhoto: creditPhoto,
     offres: offres, offre: offre, prixOffre: prixOffre, lienOffre: lienOffre,
     offresHtml: offresHtml, offreTexte: offreTexte, ETATS: ETATS, sousTitre: sousTitre
   };
