@@ -112,6 +112,7 @@
     if (m.ultraGrandAngle === false) l.push('vous aimez les photos de paysage ou de groupe : il n’a pas d’ultra grand-angle');
     if (m.puceNiveau === 1) l.push('vous jouez à des jeux gourmands : sa puce est d’entrée de gamme');
     if (m.majJusqua && m.majJusqua - ANNEE <= 2) l.push('vous voulez le garder des années : les mises à jour de sécurité ne sont ' + (m.majMin ? 'garanties' : 'prévues') + ' que jusqu’en ' + m.majJusqua);
+    if (m.majOS === 0) l.push('vous voulez profiter des nouvelles versions d’Android : aucune n’est promise pour ce modèle');
     if (m.poids >= 215) l.push('vous voulez un téléphone léger : il pèse ' + m.poids + ' g');
     if (!m.pliant && m.ecran >= 6.7) l.push('vous l’utilisez surtout d’une main : son écran mesure ' + pouces(m.ecran));
     if (m.hz === 60) l.push('vous êtes sensible à la fluidité de l’affichage : son écran est à 60 Hz');
@@ -175,7 +176,7 @@
         ['Version à la sortie', m.osSortie],
         ['Interface du fabricant', m.interface],
         ['Dernière version disponible', m.osActuel],
-        ['Versions majeures promises', m.majOS ? m.majOS + (m.majOS > 1 ? ' versions' : ' version') : null],
+        ['Versions majeures promises', m.majOSTexte || (m.majOS === 0 ? 'Aucune' : m.majOS ? m.majOS + (m.majOS > 1 ? ' versions' : ' version') : null)],
         ['Mises à jour de sécurité', m.majJusqua ? K.majTexte(m) : null]
       ], systeme) +
       groupe('Général', [
@@ -238,7 +239,7 @@
       .slice(0, 3);
     if (!proches.length) return '';
     return '<ul class="minis">' + proches.map(function (v) {
-      return '<li><a class="mini" href="' + K.lienFiche(v.m) + '"><span>' + K.dessin(v.m) + '</span><span>' +
+      return '<li><a class="mini" href="' + K.lienFiche(v.m) + '"><span>' + K.visuel(v.m) + '</span><span>' +
         '<small>' + K.esc(v.m.marque) + '</small><strong>' + K.esc(K.nomCourt(v.m)) + '</strong>' +
         '<em>' + K.esc(K.offreTexte(v.o)) + '</em></span></a></li>';
     }).join('') + '</ul>';
@@ -266,7 +267,7 @@
     '<section class="page-hero"><div class="container">' +
       '<a class="crumb" href="catalogue.html">‹ Tous les smartphones</a>' +
       '<div class="fiche-top">' +
-        '<div class="fiche-art">' + K.dessin(m) + '</div>' +
+        '<figure class="fiche-art">' + K.visuel(m) + (m.photo ? '<figcaption>' + K.esc(K.creditPhoto(m)) + '</figcaption>' : '') + '</figure>' +
         '<div>' +
           '<span class="eyebrow">' + K.esc(m.marque) + ' · ' + etat + '</span>' +
           '<h1>' + K.esc(K.nomCourt(m)) + '</h1>' +

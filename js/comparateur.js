@@ -75,7 +75,7 @@
     if (m.batterie) infos.push(['Batterie', K.nombre(m.batterie) + ' mAh']);
     if (m.majJusqua) infos.push(['Mises à jour', K.majTexte(m)]);
     return '<li class="model' + (coche ? ' selected' : '') + '">' +
-      '<a class="model-top model-link" href="' + K.lienFiche(m) + '"><div>' + K.dessin(m) + '</div><div>' +
+      '<a class="model-top model-link" href="' + K.lienFiche(m) + '"><div>' + K.visuel(m) + '</div><div>' +
         '<span class="brand-name">' + K.esc(m.marque) + '</span>' +
         '<h3>' + K.esc(K.nomCourt(m)) + '</h3>' +
         '<span class="sub">' + K.esc(K.sousTitre(m)) + '</span>' +

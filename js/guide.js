@@ -109,7 +109,7 @@
     // L'autre offre du même modèle, à titre d'information (ex. le prix neuf d'un modèle retenu en reconditionné)
     var autre = K.offres(m).filter(function (x) { return x.type !== o.type; })[0];
     return '<article class="pick' + (rang === 0 ? ' first' : '') + '">' +
-      '<a class="pick-art" href="' + K.lienFiche(m) + '" tabindex="-1" aria-hidden="true">' + K.dessin(m) + '</a>' +
+      '<a class="pick-art" href="' + K.lienFiche(m) + '" tabindex="-1" aria-hidden="true">' + K.visuel(m) + '</a>' +
       '<div>' +
         '<span class="pick-rank">' + RANGS[rang] + ' · ' + K.ETATS[o.type] + '</span>' +
         '<div class="pick-top"><h3><a href="' + K.lienFiche(m) + '">' + K.esc(K.nomComplet(m)) + '</a></h3>' + K.prixOffre(o) + '</div>' +
