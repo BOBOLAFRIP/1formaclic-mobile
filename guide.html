@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide d'achat · Quel smartphone pour vous ? · 1Formaclic Mobile</title>
+  <meta name="description" content="Budget, système, taille, priorités : répondez à trois questions et le guide retient trois smartphones, avec leurs points forts, leurs limites et leur prix relevé.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bobolafrip.github.io/1formaclic-mobile/guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="1Formaclic Mobile">
+  <meta property="og:title" content="Quel smartphone pour vous ? · 1Formaclic Mobile">
+  <meta property="og:description" content="Répondez à trois questions : le guide retient trois smartphones, avec leurs points forts, leurs limites et leur prix relevé.">
+  <meta property="og:url" content="https://bobolafrip.github.io/1formaclic-mobile/guide.html">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Les animations ne sont activées que si le visiteur n'a pas demandé à les réduire.
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+      // Si un fichier ne se charge pas, on coupe les animations pour que tout reste visible.
+      window.addEventListener('error', function () { d.classList.remove('anim'); }, true);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic Mobile, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="28" height="28">
+        <span>1Formaclic <em>Mobile</em></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html" aria-current="page">Guide d'achat</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise" style="--i: 0">Guide d'achat</span>
+        <h1 class="rise" style="--i: 1">Quel smartphone pour vous ?</h1>
+        <p class="lead rise" style="--i: 2">Répondez à trois questions : le guide retient trois modèles parmi les <span data-nb-modeles></span> du catalogue, avec leurs points forts et leurs limites.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px">
+      <div class="container guide">
+        <form class="guide-form" id="guide-form" action="#">
+          <fieldset>
+            <legend><label for="budget">Budget maximum</label></legend>
+            <output class="budget-out" id="budget-out" for="budget">–</output>
+            <input type="range" id="budget" name="budget" min="100" max="2000" step="50" value="500">
+            <div class="range-ends" aria-hidden="true"><span id="budget-min"></span><span id="budget-max"></span></div>
+          </fieldset>
+
+          <fieldset data-etats>
+            <legend>État</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="etat" value="tous" checked><span>Peu importe</span></label>
+              <label class="chip"><input type="radio" name="etat" value="neuf"><span>Neuf</span></label>
+              <label class="chip"><input type="radio" name="etat" value="occasion"><span>Reconditionné</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Système</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="os" value="tous" checked><span>Peu importe</span></label>
+              <label class="chip"><input type="radio" name="os" value="ios"><span>iPhone</span></label>
+              <label class="chip"><input type="radio" name="os" value="android"><span>Android</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Taille</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="taille" value="toutes" checked><span>Peu importe</span></label>
+              <label class="chip"><input type="radio" name="taille" value="compact"><span>Compact</span></label>
+              <label class="chip"><input type="radio" name="taille" value="grand"><span>Grand écran</span></label>
+              <label class="chip"><input type="radio" name="taille" value="pliant"><span>Pliant</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Vos priorités <small>(deux au maximum)</small></legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="priorite" value="photo"><span>Photo</span></label>
+              <label class="chip"><input type="checkbox" name="priorite" value="autonomie"><span>Autonomie</span></label>
+              <label class="chip"><input type="checkbox" name="priorite" value="puissance"><span>Puissance</span></label>
+              <label class="chip"><input type="checkbox" name="priorite" value="longevite"><span>Longévité</span></label>
+              <label class="chip"><input type="checkbox" name="priorite" value="legerete"><span>Légèreté</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div id="guide-resultats" aria-live="polite">
+          <div class="empty">
+            <p>Le guide a besoin de JavaScript pour classer les modèles. Vous pouvez aussi <a href="contact.html">demander un conseil directement</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="methode-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Méthode</span>
+          <h2 id="methode-title">Des jauges calculées, pas des impressions.</h2>
+          <p class="lead">Chaque jauge vient des caractéristiques relevées sur les fiches des fabricants et des revendeurs. Aucune note n'est attribuée à la main.</p>
+        </div>
+        <div class="method">
+          <div class="reveal">
+            <h3>Photo</h3>
+            <p>La polyvalence de l'équipement : ultra grand-angle, téléobjectif et niveau de la puce qui traite les images. Ce n'est pas un test de qualité d'image.</p>
+          </div>
+          <div class="reveal" style="--d: 0.06s">
+            <h3>Autonomie</h3>
+            <p id="methode-autonomie">La durée par charge indiquée sur l'étiquette énergie européenne quand elle est connue, sinon la capacité de la batterie, comparées aux autres modèles du catalogue.</p>
+          </div>
+          <div class="reveal" style="--d: 0.12s">
+            <h3>Puissance</h3>
+            <p>Le niveau de la puce : entrée de gamme, milieu de gamme ou haut de gamme récent.</p>
+          </div>
+          <div class="reveal" style="--d: 0.18s">
+            <h3>Longévité</h3>
+            <p>Les années de mises à jour de sécurité restantes, avec un bonus pour les meilleures classes de réparabilité.</p>
+          </div>
+        </div>
+        <p class="legal" style="margin-top: 28px">Un critère choisi en priorité compte trois fois dans le classement. À notes proches, le modèle le moins cher passe devant. Ces jauges résument des fiches techniques : elles ne remplacent ni une prise en main, ni un conseil personnalisé.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta cta-grow">
+          <h2>Envie d'un avis humain ?</h2>
+          <p>Le guide donne une première sélection. Pour trancher selon votre usage réel, demandez un conseil.</p>
+          <div class="actions">
+            <a class="btn" href="contact.html">Demander un conseil</a>
+            <a class="arrow" href="catalogue.html">Voir tout le catalogue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>1Formaclic Mobile</strong><br>
+          Conseil et accompagnement smartphone · Rambouillet
+        </div>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <a href="guide.html">Guide d'achat</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://bobolafrip.github.io/1formaclic/">1Formaclic, l'informatique</a>
+        </nav>
+        <div>© 2026 1Formaclic</div>
+      </div>
+      <p class="legal footer-note">Prix relevés le <span data-releve></span> chez les revendeurs indiqués, en euros TTC (reconditionné : prix « à partir de » chez Back Market) ; ils ne se mettent pas à jour automatiquement. Aucun lien n'est sponsorisé. Les marques citées appartiennent à leurs propriétaires.</p>
+    </div>
+  </footer>
+
+  <script src="js/catalogue.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/guide.js"></script>
+</body>
+</html>

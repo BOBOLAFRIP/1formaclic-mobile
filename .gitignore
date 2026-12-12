@@ -1,0 +1,5 @@
+# Réglages locaux de Claude et serveur de prévisualisation
+.claude/
+
+# Archives
+*.zip
