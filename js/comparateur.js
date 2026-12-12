@@ -26,7 +26,7 @@
 
   var marques = {};
   M.forEach(function (m) { marques[m.marque] = (marques[m.marque] || 0) + 1; });
-  Object.keys(marques).sort().forEach(function (nom) {
+  Object.keys(marques).sort(function (a, b) { return a.localeCompare(b, 'fr', { sensitivity: 'base' }); }).forEach(function (nom) {
     var o = document.createElement('option');
     o.value = nom; o.textContent = nom + ' (' + marques[nom] + ')';
     f.marque.appendChild(o);
@@ -78,7 +78,7 @@
     return '<li class="model' + (coche ? ' selected' : '') + '">' +
       '<div class="model-top"><div>' + K.dessin(m) + '</div><div>' +
         '<span class="brand-name">' + K.esc(m.marque) + '</span>' +
-        '<h3>' + K.esc(m.nom) + '</h3>' +
+        '<h3>' + K.esc(K.nomCourt(m)) + '</h3>' +
         '<span class="sub">' + K.esc(K.sousTitre(m)) + '</span>' +
       '</div></div>' +
       '<ul class="specs">' + infos.map(function (i) { return '<li><span>' + i[0] + '</span>' + K.esc(i[1]) + '</li>'; }).join('') + '</ul>' +
@@ -142,7 +142,7 @@
     var ms = choisis.map(K.parId).filter(Boolean);
     if (ms.length < 2) return;
     var html = '<thead><tr><th scope="col"><span class="sr-only">Caractéristique</span></th>' +
-      ms.map(function (m) { return '<th scope="col"><small>' + K.esc(m.marque) + '</small>' + K.esc(m.nom) + '</th>'; }).join('') +
+      ms.map(function (m) { return '<th scope="col"><small>' + K.esc(m.marque) + '</small>' + K.esc(K.nomCourt(m)) + '</th>'; }).join('') +
       '</tr></thead><tbody>';
     LIGNES.forEach(function (l) {
       var best = null;
