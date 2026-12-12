@@ -46,6 +46,9 @@
   // Téléobjectif présent : grossissement connu (zoomOptique) ou seulement signalé (tele: true)
   function aTele(m) { return m.zoomOptique > 0 || m.tele === true; }
 
+  // « jusqu'en 2031 », ou « au moins jusqu'en 2031 » quand l'année est un minimum garanti (majMin)
+  function majTexte(m) { return (m.majMin ? 'au moins ' : '') + 'jusqu’en ' + m.majJusqua; }
+
   function borne(v, min, max) { return Math.min(max, Math.max(min, v)); }
   // Ramène v (entre a et b) sur une note de 2 à 10.
   function echelle(v, a, b) {
@@ -60,9 +63,22 @@
   /* ---------- Notes, calculées à partir des caractéristiques relevées ----------
      Aucune note n'est saisie à la main : la méthode est expliquée sur la page Guide. */
 
-  var etH = etendue(M.filter(function (m) { return m.labelUE && m.labelUE.autonomieH; }).map(function (m) { return m.labelUE.autonomieH; }));
-  // La capacité en mAh ne se compare qu'entre téléphones Android : à capacité égale, un iPhone tient plus longtemps.
-  var etB = etendue(M.filter(function (m) { return m.batterie && m.os === 'Android'; }).map(function (m) { return m.batterie; }));
+  /* Autonomie : on affiche partout la capacité de la batterie (mAh), mais on ne note pas d'après elle seule,
+     car à capacité égale un iPhone tient plus longtemps qu'un téléphone Android.
+     La jauge part de la durée du test de l'étiquette énergie européenne (heures par charge) ;
+     quand elle manque, on l'estime : capacité × durée moyenne par mAh des modèles du même système. */
+  var avecH = M.filter(function (m) { return m.labelUE && m.labelUE.autonomieH; });
+  var hParMah = {};
+  ['iOS', 'Android'].forEach(function (os) {
+    var r = avecH.filter(function (m) { return m.os === os && m.batterie; })
+      .map(function (m) { return m.labelUE.autonomieH / m.batterie; });
+    if (r.length) hParMah[os] = r.reduce(function (a, b) { return a + b; }, 0) / r.length;
+  });
+  function heuresAutonomie(m) {
+    if (m.labelUE && m.labelUE.autonomieH) return m.labelUE.autonomieH;
+    if (m.batterie && hParMah[m.os]) return m.batterie * hParMah[m.os];
+    return null;
+  }
 
   function notePhoto(m) {
     var n = 3;
@@ -71,10 +87,10 @@
     if (m.puceNiveau === 3) n += 2; else if (m.puceNiveau === 2) n += 1;
     return n;
   }
+  var etA = etendue(M.map(heuresAutonomie).filter(function (h) { return h != null; }));
   function noteAutonomie(m) {
-    if (m.labelUE && m.labelUE.autonomieH && etH) return echelle(m.labelUE.autonomieH, etH.min, etH.max);
-    if (m.batterie && m.os === 'Android' && etB) return echelle(m.batterie, etB.min, etB.max);
-    return null;
+    var h = heuresAutonomie(m);
+    return h == null || !etA ? null : echelle(h, etA.min, etA.max);
   }
   function notePuissance(m) {
     return m.puceNiveau === 3 ? 10 : m.puceNiveau === 2 ? 7 : m.puceNiveau === 1 ? 4 : null;
@@ -132,19 +148,15 @@
     else if (m.zoomOptique === 0 && priorites.indexOf('photo') !== -1) ajoute(moins, 'photo', 'Pas de téléobjectif');
     if (m.ultraGrandAngle === false) ajoute(moins, 'photo', 'Pas d’ultra grand-angle');
 
-    if (m.labelUE && m.labelUE.autonomieH) {
-      if (noteAutonomie(m) >= 6.5) ajoute(plus, 'autonomie', nombre(m.labelUE.autonomieH) + ' h d’autonomie (test UE)');
-    } else if (m.batterie && noteAutonomie(m) >= 6.5) {
-      ajoute(plus, 'autonomie', 'Batterie ' + nombre(m.batterie) + ' mAh');
-    }
+    if (m.batterie && noteAutonomie(m) >= 6.5) ajoute(plus, 'autonomie', 'Batterie ' + nombre(m.batterie) + ' mAh');
     if (m.charge >= 60) ajoute(plus, 'autonomie', 'Charge rapide ' + m.charge + ' W');
 
     if (m.puceNiveau === 3) ajoute(plus, 'puissance', 'Puce haut de gamme');
     else if (m.puceNiveau === 1 && priorites.indexOf('puissance') !== -1) ajoute(moins, 'puissance', 'Puce d’entrée de gamme');
 
     if (m.majJusqua) {
-      if (m.majJusqua - ANNEE >= 5) ajoute(plus, 'longevite', 'Mises à jour jusqu’en ' + m.majJusqua);
-      else if (m.majJusqua - ANNEE <= 2) ajoute(moins, 'longevite', 'Mises à jour jusqu’en ' + m.majJusqua + ' seulement');
+      if (m.majJusqua - ANNEE >= 5) ajoute(plus, 'longevite', 'Mises à jour ' + majTexte(m));
+      else if (m.majJusqua - ANNEE <= 2) ajoute(moins, 'longevite', m.majMin ? 'Mises à jour garanties jusqu’en ' + m.majJusqua + ' seulement' : 'Mises à jour jusqu’en ' + m.majJusqua + ' seulement');
     }
     if (m.labelUE && (m.labelUE.reparabilite === 'A' || m.labelUE.reparabilite === 'B')) {
       ajoute(plus, 'longevite', 'Réparabilité classe ' + m.labelUE.reparabilite);
@@ -315,7 +327,7 @@
 
   window.Mobile = {
     catalogue: CAT, modeles: M, parId: parId,
-    nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele,
+    nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele, majTexte: majTexte,
     esc: esc, euro: euro, nombre: nombre, dateFr: dateFr,
     notes: notes, jauges: jauges, listeAtouts: listeAtouts, dessin: dessin,
     offres: offres, offre: offre, prixOffre: prixOffre, lienOffre: lienOffre,

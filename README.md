@@ -18,9 +18,9 @@ Le visiteur indique son budget, l'état accepté (neuf, reconditionné ou les de
 
 - **Jauges calculées, jamais saisies à la main** (`js/site.js`) :
   - *Photo* : polyvalence de l'équipement (ultra grand-angle, téléobjectif, niveau de la puce). Ce n'est pas un test de qualité d'image.
-  - *Autonomie* : durée par charge de l'étiquette énergie européenne (test identique pour toutes les marques) quand elle est connue ; sinon capacité de la batterie pour les téléphones Android. Un iPhone sans étiquette n'est pas noté.
+  - *Autonomie* : les fiches affichent la capacité de la batterie (mAh). La jauge part de la durée du test de l'étiquette énergie européenne, identique pour toutes les marques ; quand elle manque, elle est estimée à partir de la capacité et de la durée moyenne par mAh des modèles du même système (un iPhone tient plus longtemps qu'un Android à capacité égale).
   - *Puissance* : niveau de la puce (entrée de gamme, milieu de gamme, haut de gamme récent).
-  - *Longévité* : années de mises à jour de sécurité restantes, avec un bonus pour les meilleures classes de réparabilité.
+  - *Longévité* : années de mises à jour de sécurité restantes, avec un bonus pour les meilleures classes de réparabilité. Quand le fabricant n'annonce pas de date, l'année affichée est un minimum (« au moins jusqu'en… », champ `majMin`).
 - **Classement** (`js/guide.js`) : moyenne des jauges, un critère prioritaire comptant trois fois ; à notes proches, le moins cher passe devant.
 - **Lien partageable** : les réponses sont enregistrées dans l'adresse de la page (`#b=600&e=occasion&os=android&p=photo,autonomie`).
 - La sélection peut être envoyée au comparateur ou jointe à une demande de conseil (le message du formulaire est préparé).
