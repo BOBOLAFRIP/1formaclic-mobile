@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiche smartphone · 1Formaclic Mobile</title>
+  <meta name="description" content="La fiche complète d'un smartphone : toutes ses caractéristiques, son système, ses prix neuf et reconditionné, à qui il s'adresse et pourquoi.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="1Formaclic Mobile">
+  <meta property="og:title" content="Fiche smartphone · 1Formaclic Mobile">
+  <meta property="og:description" content="Toutes les caractéristiques d'un smartphone, à qui il s'adresse et pourquoi.">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Les animations ne sont activées que si le visiteur n'a pas demandé à les réduire.
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+      // Si un fichier ne se charge pas, on coupe les animations pour que tout reste visible.
+      window.addEventListener('error', function () { d.classList.remove('anim'); }, true);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic Mobile, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="28" height="28">
+        <span>1Formaclic <em>Mobile</em></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide d'achat</a>
+        <a href="catalogue.html" aria-current="true">Catalogue</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Le contenu est écrit par js/fiche.js d'après l'adresse : fiche.html?id=identifiant-du-modele -->
+  <main id="contenu">
+    <div id="fiche">
+      <section class="page-hero">
+        <div class="container">
+          <a class="crumb" href="catalogue.html">‹ Tous les smartphones</a>
+          <noscript><div class="empty"><p>Cette fiche a besoin de JavaScript pour s'afficher. Vous pouvez aussi <a href="contact.html">demander un conseil directement</a>.</p></div></noscript>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>1Formaclic Mobile</strong><br>
+          Conseil et accompagnement smartphone · Rambouillet
+        </div>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <a href="guide.html">Guide d'achat</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://bobolafrip.github.io/1formaclic/">1Formaclic, l'informatique</a>
+        </nav>
+        <div>© 2026 1Formaclic</div>
+      </div>
+      <p class="legal footer-note">Prix relevés le <span data-releve></span> chez les revendeurs indiqués, en euros TTC (reconditionné : prix « à partir de » chez Back Market) ; ils ne se mettent pas à jour automatiquement. Aucun lien n'est sponsorisé. Les marques citées appartiennent à leurs propriétaires.</p>
+    </div>
+  </footer>
+
+  <script src="js/catalogue.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/fiche.js"></script>
+</body>
+</html>

@@ -75,17 +75,18 @@
     if (m.batterie) infos.push(['Batterie', K.nombre(m.batterie) + ' mAh']);
     if (m.majJusqua) infos.push(['Mises à jour', K.majTexte(m)]);
     return '<li class="model' + (coche ? ' selected' : '') + '">' +
-      '<div class="model-top"><div>' + K.dessin(m) + '</div><div>' +
+      '<a class="model-top model-link" href="' + K.lienFiche(m) + '"><div>' + K.dessin(m) + '</div><div>' +
         '<span class="brand-name">' + K.esc(m.marque) + '</span>' +
         '<h3>' + K.esc(K.nomCourt(m)) + '</h3>' +
         '<span class="sub">' + K.esc(K.sousTitre(m)) + '</span>' +
-      '</div></div>' +
+      '</div></a>' +
       '<ul class="specs">' + infos.map(function (i) { return '<li><span>' + i[0] + '</span>' + K.esc(i[1]) + '</li>'; }).join('') + '</ul>' +
       K.jauges(m) +
       '<div class="model-foot">' +
         '<div class="offers">' + K.offresHtml(m) + '</div>' +
-        '<label class="compare-toggle"><input type="checkbox" data-id="' + K.esc(m.id) + '"' + (coche ? ' checked' : '') +
+        '<div class="model-actions"><label class="compare-toggle"><input type="checkbox" data-id="' + K.esc(m.id) + '"' + (coche ? ' checked' : '') +
           (!coche && choisis.length >= MAX ? ' disabled' : '') + '> Comparer<span class="sr-only"> ' + K.esc(K.nomComplet(m)) + '</span></label>' +
+          '<a class="arrow" href="' + K.lienFiche(m) + '">Voir la fiche<span class="sr-only"> ' + K.esc(K.nomComplet(m)) + '</span></a></div>' +
       '</div>' +
     '</li>';
   }
@@ -140,7 +141,7 @@
     var ms = choisis.map(K.parId).filter(Boolean);
     if (ms.length < 2) return;
     var html = '<thead><tr><th scope="col"><span class="sr-only">Caractéristique</span></th>' +
-      ms.map(function (m) { return '<th scope="col"><small>' + K.esc(m.marque) + '</small>' + K.esc(K.nomCourt(m)) + '</th>'; }).join('') +
+      ms.map(function (m) { return '<th scope="col"><small>' + K.esc(m.marque) + '</small>' + '<a href="' + K.lienFiche(m) + '">' + K.esc(K.nomCourt(m)) + '</a></th>'; }).join('') +
       '</tr></thead><tbody>';
     LIGNES.forEach(function (l) {
       var best = null;
