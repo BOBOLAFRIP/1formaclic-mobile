@@ -37,6 +37,12 @@
   function nomComplet(m) {
     return m.nom.toLowerCase().indexOf(m.marque.toLowerCase()) === 0 ? m.nom : m.marque + ' ' + m.nom;
   }
+  // Nom sans la marque, là où elle est déjà écrite au-dessus (« Core-M6 » sous « Crosscall »).
+  // On garde le nom entier si le reste ne commence pas par une lettre (« Xiaomi 17T », « Fairphone (Gen. 6) »).
+  function nomCourt(m) {
+    var reste = m.nom.toLowerCase().indexOf(m.marque.toLowerCase() + ' ') === 0 ? m.nom.slice(m.marque.length + 1) : m.nom;
+    return /^[a-z]/i.test(reste) ? reste : m.nom;
+  }
   // Téléobjectif présent : grossissement connu (zoomOptique) ou seulement signalé (tele: true)
   function aTele(m) { return m.zoomOptique > 0 || m.tele === true; }
 
@@ -122,8 +128,8 @@
     var ajoute = function (liste, axe, texte) { liste.push({ axe: axe, texte: texte }); };
 
     if (aTele(m)) ajoute(plus, 'photo', 'Téléobjectif' + (m.zoomOptique > 0 ? ' ×' + nombre(m.zoomOptique) : ''));
-    else if (priorites.indexOf('photo') !== -1) ajoute(moins, 'photo', 'Pas de téléobjectif');
-    if (!m.ultraGrandAngle) ajoute(moins, 'photo', 'Pas d’ultra grand-angle');
+    else if (m.zoomOptique === 0 && priorites.indexOf('photo') !== -1) ajoute(moins, 'photo', 'Pas de téléobjectif');
+    if (m.ultraGrandAngle === false) ajoute(moins, 'photo', 'Pas d’ultra grand-angle');
 
     if (m.labelUE && m.labelUE.autonomieH) {
       if (noteAutonomie(m) >= 6.5) ajoute(plus, 'autonomie', nombre(m.labelUE.autonomieH) + ' h par charge');
@@ -308,7 +314,7 @@
 
   window.Mobile = {
     catalogue: CAT, modeles: M, parId: parId,
-    nomComplet: nomComplet, aTele: aTele,
+    nomComplet: nomComplet, nomCourt: nomCourt, aTele: aTele,
     esc: esc, euro: euro, nombre: nombre, dateFr: dateFr,
     notes: notes, jauges: jauges, listeAtouts: listeAtouts, dessin: dessin,
     offres: offres, offre: offre, prixOffre: prixOffre, lienOffre: lienOffre,
