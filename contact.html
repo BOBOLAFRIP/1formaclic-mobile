@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · 1Formaclic Mobile</title>
+  <meta name="description" content="Contacter 1Formaclic Mobile à Rambouillet : conseil avant l'achat d'un smartphone, mise en route et transfert des données.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bobolafrip.github.io/1formaclic-mobile/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="1Formaclic Mobile">
+  <meta property="og:title" content="Contact · 1Formaclic Mobile">
+  <meta property="og:description" content="Conseil avant l'achat d'un smartphone, mise en route et transfert des données, à Rambouillet.">
+  <meta property="og:url" content="https://bobolafrip.github.io/1formaclic-mobile/contact.html">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Les animations ne sont activées que si le visiteur n'a pas demandé à les réduire.
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+      // Si un fichier ne se charge pas, on coupe les animations pour que tout reste visible.
+      window.addEventListener('error', function () { d.classList.remove('anim'); }, true);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic Mobile, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="28" height="28">
+        <span>1Formaclic <em>Mobile</em></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide d'achat</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise" style="--i: 0">Contact</span>
+        <h1 class="rise" style="--i: 1">Parlons de votre téléphone.</h1>
+        <p class="lead rise" style="--i: 2">Un achat en vue, une hésitation entre deux modèles ou un nouveau téléphone à mettre en route : décrivez votre besoin, même en quelques mots.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 40px">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <h2 style="font-size: 1.6rem">Coordonnées</h2>
+          <ul class="info-list">
+            <li><span>Téléphone</span><strong><a href="tel:+33788599438">07 88 59 94 38</a></strong></li>
+            <li><span>E-mail</span><strong><a href="mailto:borisbernardi@icloud.com">borisbernardi@icloud.com</a></strong></li>
+            <li><span>Localisation</span><strong>Rambouillet</strong></li>
+            <li><span>Horaires</span><strong>9 h – 17 h</strong></li>
+          </ul>
+        </div>
+
+        <div class="panel reveal" style="--d: 0.1s">
+          <form class="form" id="contact-form" method="post" action="#">
+            <div class="row">
+              <div class="field">
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="sujet">Type de demande</label>
+              <select id="sujet" name="sujet">
+                <option>Conseil avant achat</option>
+                <option>Mise en route et transfert</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <!-- Champ piège anti-spam : invisible pour les visiteurs, rempli seulement par les robots -->
+            <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit" id="send-btn">Envoyer</button>
+            <p class="form-note form-ok" id="form-ok" role="status" tabindex="-1">Merci, votre message a bien été envoyé. Vous recevrez une réponse à l'adresse indiquée.</p>
+            <div class="form-note form-ko" id="form-note" role="alert">
+              <p>L'envoi n'a pas abouti. Envoyez votre message à <strong>borisbernardi@icloud.com</strong> avec :</p>
+              <div class="send-actions">
+                <a class="btn btn-small" id="send-mailto" href="#">Ma messagerie</a>
+                <a class="btn btn-small btn-ghost" id="send-gmail" href="#" target="_blank" rel="noopener noreferrer">Gmail</a>
+                <a class="btn btn-small btn-ghost" id="send-outlook" href="#" target="_blank" rel="noopener noreferrer">Outlook</a>
+                <button class="btn btn-small btn-ghost" type="button" id="send-copy">Copier le message</button>
+              </div>
+              <p class="form-note-small" id="send-status"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>1Formaclic Mobile</strong><br>
+          Conseil et accompagnement smartphone · Rambouillet
+        </div>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <a href="guide.html">Guide d'achat</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://bobolafrip.github.io/1formaclic/">1Formaclic, l'informatique</a>
+        </nav>
+        <div>© 2026 1Formaclic</div>
+      </div>
+      <p class="legal footer-note">Prix relevés le <span data-releve></span> chez les revendeurs indiqués, en euros TTC (reconditionné : prix « à partir de » chez Back Market) ; ils ne se mettent pas à jour automatiquement. Aucun lien n'est sponsorisé. Les marques citées appartiennent à leurs propriétaires.</p>
+    </div>
+  </footer>
+
+  <script src="js/catalogue.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/animations.js"></script>
+  <script>
+    // Formulaire de contact : le site est statique (GitHub Pages), donc sans serveur.
+    // Le message est envoyé directement par le service FormSubmit (formsubmit.co), qui le
+    // transmet par e-mail. Si l'envoi échoue, le visiteur peut l'envoyer lui-même
+    // (messagerie, Gmail, Outlook ou copie).
+    (function () {
+      var MAIL_TO = 'borisbernardi@icloud.com';
+      var ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL_TO;
+      var $ = function (id) { return document.getElementById(id); };
+      var mail = { sujet: '', corps: '' };
+      var btn = $('send-btn');
+
+      // Sélection transmise par le guide ou le comparateur (#modeles=id1,id2) : le message est préparé.
+      var K = window.Mobile;
+      var sel = /modeles=([^&]+)/.exec(location.hash);
+      if (K && sel) {
+        var noms = decodeURIComponent(sel[1]).split(',').map(K.parId).filter(Boolean)
+          .map(function (m) { return '- ' + K.nomComplet(m) + ' (' + K.offres(m).map(K.offreTexte).join(', ') + ')'; });
+        if (noms.length) {
+          $('message').value = 'Bonjour,\n\nJ’hésite entre ces modèles :\n' + noms.join('\n') + '\n\nMon usage : ';
+        }
+      }
+
+      function showFallback() {
+        var s = encodeURIComponent(mail.sujet), b = encodeURIComponent(mail.corps), to = encodeURIComponent(MAIL_TO);
+        $('send-mailto').href = 'mailto:' + MAIL_TO + '?subject=' + s + '&body=' + b;
+        $('send-gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + s + '&body=' + b;
+        $('send-outlook').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + s + '&body=' + b;
+        $('send-status').textContent = '';
+        $('form-note').classList.add('visible');
+        $('send-mailto').focus();
+      }
+
+      $('contact-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = this;
+        if (f._honey.value) return; // robot
+        mail.sujet = '[1Formaclic Mobile] ' + f.sujet.value + ' – ' + f.nom.value.trim();
+        mail.corps = f.message.value.trim() + '\n\n—\n' + f.nom.value.trim() + '\n' + f.email.value.trim();
+
+        $('form-ok').classList.remove('visible');
+        $('form-note').classList.remove('visible');
+        btn.disabled = true;
+        btn.textContent = 'Envoi en cours…';
+
+        fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject: mail.sujet,
+            _replyto: f.email.value.trim(),
+            _template: 'table',
+            Nom: f.nom.value.trim(),
+            email: f.email.value.trim(),
+            'Type de demande': f.sujet.value,
+            Message: f.message.value.trim()
+          })
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Envoi refusé');
+          });
+        }).then(function () {
+          f.reset();
+          $('form-ok').classList.add('visible');
+          $('form-ok').focus();
+        }).catch(function () {
+          showFallback();
+        }).then(function () {
+          btn.disabled = false;
+          btn.textContent = 'Envoyer';
+        });
+      });
+
+      $('send-copy').addEventListener('click', function () {
+        var text = 'À : ' + MAIL_TO + '\nObjet : ' + mail.sujet + '\n\n' + mail.corps;
+        var ok = function () { $('send-status').textContent = 'Message copié : collez-le dans un e-mail à ' + MAIL_TO + '.'; };
+        var ko = function () { $('send-status').textContent = 'Copie impossible ici : écrivez directement à ' + MAIL_TO + '.'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ko); else ko();
+      });
+    })();
+  </script>
+</body>
+</html>

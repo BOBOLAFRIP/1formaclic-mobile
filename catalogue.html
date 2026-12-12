@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue · Smartphones comparés · 1Formaclic Mobile</title>
+  <meta name="description" content="Les smartphones du moment, leurs caractéristiques utiles et leur prix relevé chez les revendeurs. Comparez jusqu'à trois modèles côte à côte.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://bobolafrip.github.io/1formaclic-mobile/catalogue.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="1Formaclic Mobile">
+  <meta property="og:title" content="Catalogue de smartphones comparés · 1Formaclic Mobile">
+  <meta property="og:description" content="Les smartphones du moment et leur prix relevé. Comparez jusqu'à trois modèles côte à côte.">
+  <meta property="og:url" content="https://bobolafrip.github.io/1formaclic-mobile/catalogue.html">
+  <link rel="icon" type="image/png" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function (d) {
+      d.classList.add('js');
+      // Les animations ne sont activées que si le visiteur n'a pas demandé à les réduire.
+      if (!window.matchMedia || !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('anim');
+      // Si un fichier ne se charge pas, on coupe les animations pour que tout reste visible.
+      window.addEventListener('error', function () { d.classList.remove('anim'); }, true);
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="1Formaclic Mobile, retour à l'accueil">
+        <img src="assets/logo-mark.png" alt="" width="28" height="28">
+        <span>1Formaclic <em>Mobile</em></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="guide.html">Guide d'achat</a>
+        <a href="catalogue.html" aria-current="page">Catalogue</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow rise" style="--i: 0">Catalogue</span>
+        <h1 class="rise" style="--i: 1"><span data-nb-modeles></span> smartphones, neufs et reconditionnés.</h1>
+        <p class="lead rise" style="--i: 2">Prix relevés le <span data-releve></span>. Cochez jusqu'à trois modèles pour les comparer côte à côte.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px">
+      <div class="container">
+        <form class="filters" id="filtres" action="#" aria-label="Filtrer le catalogue">
+          <div class="field">
+            <label for="f-q">Recherche</label>
+            <input type="search" id="f-q" placeholder="Marque, modèle, puce…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-marque">Marque</label>
+            <select id="f-marque"><option value="">Toutes</option></select>
+          </div>
+          <div class="field">
+            <label for="f-os">Système</label>
+            <select id="f-os">
+              <option value="">Tous</option>
+              <option value="iOS">iPhone (iOS)</option>
+              <option value="Android">Android</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-etat">État</label>
+            <select id="f-etat">
+              <option value="tous">Neuf et reconditionné</option>
+              <option value="neuf">Neuf</option>
+              <option value="occasion">Reconditionné</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-budget">Budget maximum</label>
+            <select id="f-budget">
+              <option value="">Sans limite</option>
+              <option value="200">200 €</option>
+              <option value="300">300 €</option>
+              <option value="400">400 €</option>
+              <option value="600">600 €</option>
+              <option value="800">800 €</option>
+              <option value="1000">1 000 €</option>
+              <option value="1300">1 300 €</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-tri">Trier par</label>
+            <select id="f-tri">
+              <option value="prix">Prix croissant</option>
+              <option value="prix-desc">Prix décroissant</option>
+              <option value="recent">Les plus récents</option>
+              <option value="autonomie">Autonomie</option>
+              <option value="photo">Polyvalence photo</option>
+              <option value="longevite">Longévité</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="count-line">
+          <span id="compteur" role="status"></span>
+          <button class="link-btn" type="button" id="f-reset">Réinitialiser les filtres</button>
+        </div>
+
+        <ul class="models" id="modeles"></ul>
+        <div class="empty" id="vide" hidden><p>Aucun modèle ne correspond à ces filtres. Élargissez le budget ou changez de marque.</p></div>
+        <noscript><div class="empty"><p>Le catalogue a besoin de JavaScript pour s'afficher. Vous pouvez aussi <a href="contact.html">demander un conseil directement</a>.</p></div></noscript>
+
+        <p class="legal" style="margin-top: 36px">Les jauges (photo, autonomie, puissance, longévité) sont calculées à partir des caractéristiques relevées ; la méthode est détaillée sur la page <a href="guide.html#methode-title">Guide d'achat</a>. Les dessins sont des schémas : la taille suit la diagonale de l'écran et le nombre d'objectifs suit la fiche technique. Le prix neuf est celui de la capacité indiquée, téléphone seul, sans forfait. Le prix reconditionné est le prix « à partir de » affiché par Back Market pour le modèle, toutes capacités et tous états confondus : il varie selon l'état choisi et change souvent.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="compare-bar" id="compare-bar">
+    <span id="compare-texte" role="status"></span>
+    <div>
+      <button class="btn btn-small btn-ghost" type="button" id="compare-vider">Vider</button>
+      <button class="btn btn-small" type="button" id="compare-ouvrir">Comparer</button>
+    </div>
+  </div>
+
+  <dialog class="sheet" id="compare-dialog" aria-labelledby="compare-titre">
+    <div class="sheet-head">
+      <h2 id="compare-titre">Comparaison</h2>
+      <button class="btn btn-small btn-ghost" type="button" id="compare-fermer">Fermer</button>
+    </div>
+    <div class="sheet-body">
+      <table class="compare" id="compare-table"></table>
+      <div class="actions">
+        <a class="btn" id="compare-avis" href="contact.html">Demander un avis sur ces modèles</a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>1Formaclic Mobile</strong><br>
+          Conseil et accompagnement smartphone · Rambouillet
+        </div>
+        <nav class="footer-nav" aria-label="Pied de page">
+          <a href="guide.html">Guide d'achat</a>
+          <a href="catalogue.html">Catalogue</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://bobolafrip.github.io/1formaclic/">1Formaclic, l'informatique</a>
+        </nav>
+        <div>© 2026 1Formaclic</div>
+      </div>
+      <p class="legal footer-note">Prix relevés le <span data-releve></span> chez les revendeurs indiqués, en euros TTC (reconditionné : prix « à partir de » chez Back Market) ; ils ne se mettent pas à jour automatiquement. Aucun lien n'est sponsorisé. Les marques citées appartiennent à leurs propriétaires.</p>
+    </div>
+  </footer>
+
+  <script src="js/catalogue.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/comparateur.js"></script>
+</body>
+</html>
