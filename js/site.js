@@ -61,7 +61,8 @@
      Aucune note n'est saisie à la main : la méthode est expliquée sur la page Guide. */
 
   var etH = etendue(M.filter(function (m) { return m.labelUE && m.labelUE.autonomieH; }).map(function (m) { return m.labelUE.autonomieH; }));
-  var etB = etendue(M.filter(function (m) { return m.batterie; }).map(function (m) { return m.batterie; }));
+  // La capacité en mAh ne se compare qu'entre téléphones Android : à capacité égale, un iPhone tient plus longtemps.
+  var etB = etendue(M.filter(function (m) { return m.batterie && m.os === 'Android'; }).map(function (m) { return m.batterie; }));
 
   function notePhoto(m) {
     var n = 3;
@@ -72,7 +73,7 @@
   }
   function noteAutonomie(m) {
     if (m.labelUE && m.labelUE.autonomieH && etH) return echelle(m.labelUE.autonomieH, etH.min, etH.max);
-    if (m.batterie && etB) return echelle(m.batterie, etB.min, etB.max);
+    if (m.batterie && m.os === 'Android' && etB) return echelle(m.batterie, etB.min, etB.max);
     return null;
   }
   function notePuissance(m) {
@@ -132,7 +133,7 @@
     if (m.ultraGrandAngle === false) ajoute(moins, 'photo', 'Pas d’ultra grand-angle');
 
     if (m.labelUE && m.labelUE.autonomieH) {
-      if (noteAutonomie(m) >= 6.5) ajoute(plus, 'autonomie', nombre(m.labelUE.autonomieH) + ' h par charge');
+      if (noteAutonomie(m) >= 6.5) ajoute(plus, 'autonomie', nombre(m.labelUE.autonomieH) + ' h d’autonomie (test UE)');
     } else if (m.batterie && noteAutonomie(m) >= 6.5) {
       ajoute(plus, 'autonomie', 'Batterie ' + nombre(m.batterie) + ' mAh');
     }

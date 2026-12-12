@@ -18,7 +18,7 @@ Le visiteur indique son budget, l'état accepté (neuf, reconditionné ou les de
 
 - **Jauges calculées, jamais saisies à la main** (`js/site.js`) :
   - *Photo* : polyvalence de l'équipement (ultra grand-angle, téléobjectif, niveau de la puce). Ce n'est pas un test de qualité d'image.
-  - *Autonomie* : durée par charge de l'étiquette énergie européenne quand elle est connue, sinon capacité de la batterie, comparées aux autres modèles.
+  - *Autonomie* : durée par charge de l'étiquette énergie européenne (test identique pour toutes les marques) quand elle est connue ; sinon capacité de la batterie pour les téléphones Android. Un iPhone sans étiquette n'est pas noté.
   - *Puissance* : niveau de la puce (entrée de gamme, milieu de gamme, haut de gamme récent).
   - *Longévité* : années de mises à jour de sécurité restantes, avec un bonus pour les meilleures classes de réparabilité.
 - **Classement** (`js/guide.js`) : moyenne des jauges, un critère prioritaire comptant trois fois ; à notes proches, le moins cher passe devant.

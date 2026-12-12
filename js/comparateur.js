@@ -72,7 +72,7 @@
     var infos = [];
     if (m.ecran) infos.push(['Écran', String(m.ecran).replace('.', ',') + ' po' + (m.hz ? ' · ' + m.hz + ' Hz' : '')]);
     if (m.poids) infos.push(['Poids', m.poids + ' g']);
-    if (m.labelUE && m.labelUE.autonomieH) infos.push(['Autonomie', K.nombre(m.labelUE.autonomieH) + ' h par charge']);
+    if (m.labelUE && m.labelUE.autonomieH) infos.push(['Autonomie', K.nombre(m.labelUE.autonomieH) + ' h (test européen)']);
     else if (m.batterie) infos.push(['Batterie', K.nombre(m.batterie) + ' mAh']);
     if (m.majJusqua) infos.push(['Mises à jour', 'jusqu’en ' + m.majJusqua]);
     return '<li class="model' + (coche ? ' selected' : '') + '">' +
@@ -119,7 +119,7 @@
     { nom: 'Stockage · mémoire', txt: function (m) { return (m.stockage ? m.stockage + ' Go' : '—') + (m.ram ? ' · ' + m.ram + ' Go' : ''); } },
     { nom: 'Écran', txt: function (m) { return m.ecran ? String(m.ecran).replace('.', ',') + ' pouces' + (m.hz ? ', ' + m.hz + ' Hz' : '') + (m.pliant ? ', pliant' : '') : '—'; } },
     { nom: 'Poids', val: function (m) { return m.poids; }, txt: function (m) { return m.poids ? m.poids + ' g' : '—'; }, mieux: 'min' },
-    { nom: 'Autonomie par charge', val: function (m) { return m.labelUE && m.labelUE.autonomieH; }, txt: function (m) { return m.labelUE && m.labelUE.autonomieH ? K.nombre(m.labelUE.autonomieH) + ' h' : '—'; }, mieux: 'max' },
+    { nom: 'Autonomie (test européen)', val: function (m) { return m.labelUE && m.labelUE.autonomieH; }, txt: function (m) { return m.labelUE && m.labelUE.autonomieH ? K.nombre(m.labelUE.autonomieH) + ' h' : '—'; }, mieux: 'max' },
     { nom: 'Batterie', val: function (m) { return m.batterie; }, txt: function (m) { return m.batterie ? K.nombre(m.batterie) + ' mAh' : '—'; }, mieux: 'max' },
     { nom: 'Charge', val: function (m) { return m.charge; }, txt: function (m) { return (m.charge ? m.charge + ' W' : '—') + (m.sansFil ? ', sans fil' : ''); }, mieux: 'max' },
     { nom: 'Puce', txt: function (m) { return m.puce || '—'; } },
