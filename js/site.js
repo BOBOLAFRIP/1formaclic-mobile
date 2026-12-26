@@ -222,15 +222,19 @@
     return s + '</svg>';
   }
 
-  /* Visuel d'un modèle : la photo officielle de l'espace presse du fabricant quand elle a été retenue
-     (champ photo, chemin dans assets/photos/), sinon le dessin schématique. */
+  /* Visuel d'un modèle : une photo dont la licence permet l'usage (champ photo, chemin dans
+     assets/photos/), sinon le dessin schématique. */
   function visuel(m) {
     if (!m.photo) return dessin(m);
-    return '<img class="phone-photo" src="' + esc(m.photo) + '" alt="' + esc(nomComplet(m)) + ', photo officielle ' + esc(m.marque) +
+    return '<img class="phone-photo' + (m.photoDetouree ? ' photo-detouree' : m.photoFondBlanc ? '' : ' photo-scene') + '" src="' + esc(m.photo) + '" alt="Photo : ' + esc(nomComplet(m)) +
       '" loading="lazy" decoding="async">';
   }
-  // Mention exigée par les espaces presse : « Photo : Apple »
-  function creditPhoto(m) { return m.photo ? (m.photoCredit || 'Photo : ' + m.marque) : ''; }
+  // Mention exigée par les licences : auteur, source et licence
+  function creditPhoto(m) {
+    if (!m.photo) return '';
+    return '<a href="' + esc(m.photoSource) + '">' + esc(m.photoCredit) + '</a>' +
+      (m.photoLicence ? ' · <a href="' + esc(m.photoLicenceUrl) + '">' + esc(m.photoLicence) + '</a>, ' + (m.photoDetouree ? 'détourée et retouchée' : 'redimensionnée') : '');
+  }
 
   /* ---------- Phrases toutes faites ---------- */
 

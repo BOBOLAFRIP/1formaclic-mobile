@@ -63,6 +63,10 @@ Inspirées des pages produit d'Apple, écrites en CSS et JavaScript natifs (`js/
 
 Les calculs passent par `requestAnimationFrame`. Tout est désactivé si le visiteur a demandé à réduire les animations (`prefers-reduced-motion`), et le site reste complet sans JavaScript, sauf le guide et le catalogue, qui affichent alors un message.
 
+## Photos
+
+Seules des photos dont la licence permet l'usage sont affichées : Wikimedia Commons (Creative Commons) et la photothèque de Google. L'auteur, la source et la licence figurent sur chaque fiche. La plupart ont été redressées, détourées et retouchées (mains, décor, câbles d'exposition). Les modèles sans photo gardent leur dessin schématique.
+
 ## Technique
 
 - **HTML, CSS et JavaScript natifs**, sans framework ni bibliothèque, sans police ni image externe.
@@ -88,6 +92,7 @@ js/fiche.js         Fiche d'un smartphone : pour qui, pourquoi, caractéristique
 js/animations.js    Animations au défilement
 css/style.css       Styles (variables CSS, mises en page, animations)
 assets/             Logo
+assets/photos/      Photos des modèles (auteur et licence dans js/catalogue.js)
 ```
 
 ## Lancer le site en local

@@ -267,7 +267,7 @@
     '<section class="page-hero"><div class="container">' +
       '<a class="crumb" href="catalogue.html">‹ Tous les smartphones</a>' +
       '<div class="fiche-top">' +
-        '<figure class="fiche-art">' + K.visuel(m) + (m.photo ? '<figcaption>' + K.esc(K.creditPhoto(m)) + '</figcaption>' : '') + '</figure>' +
+        '<figure class="fiche-art">' + K.visuel(m) + (m.photo ? '<figcaption>' + K.creditPhoto(m) + '</figcaption>' : '') + '</figure>' +
         '<div>' +
           '<span class="eyebrow">' + K.esc(m.marque) + ' · ' + etat + '</span>' +
           '<h1>' + K.esc(K.nomCourt(m)) + '</h1>' +
